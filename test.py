@@ -1,8 +1,11 @@
+import os
 import requests
 import time
 import json
 from types import SimpleNamespace
 server = "http://ip:port/api/xSigns"
+
+X_TT_TOKEN = os.environ["X_TT_TOKEN"]
 
 currentTime = time.time()
 
@@ -40,7 +43,7 @@ headers = {
   "User-Agent": "TikTok 25.4.0 rv:254012 (iPhone; iOS 12.5.5; en_US) Cronet",
   "Host": "api16-normal-c-alisg.tiktokv.com",
   "Connection": "Keep-Alive",
-  "x-tt-token": "01ce196c7354f7d5f029b48065315737b302d31a15d816c39ba96e860d6b87bc3160bcc73694b5bc008a255c32cae27b3bbf8611beed573e2d1c824802b0a7a8acc02143d4f61158cad5b69664835ac66c0aa03ea3f3ca62104c691f21a4a599b1e8a-CkA0MjM5N2E0MDY2YTRlNWQxYjgxZGE3YTM2YTZjYmNhNTkxODQ6ZDZiYmM3ZjhiZGZjZjMyNmU2ZjI5OTYzNDdk-2.0.0"
+  "x-tt-token": X_TT_TOKEN
 }
 
 response = requests.get(url, headers = headers)
